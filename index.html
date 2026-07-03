@@ -340,37 +340,41 @@
     </div>
 </dialog>
 
-<!-- Animation mini fireworks added discount card popup -->
-<dialog id="discount-card-celebration-popup" class="discount-card-celebration-popup">
-    <article class="discount-celebration-card">
-
-        <div class="fireworks" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
+<!-- Temp - expired voucher feedback popup -->
+<dialog id="expired-voucher-feedback-popup" class="added-to-cart-feedback-popup">
+    <div class="added-to-cart-feedback-card">
+        <p class="eyebrow"></p>
+        <div class="added-to-cart-feedback-image-wrap">
+            <img src="./assets/images/expired-voucher.png" alt="Expired voucher"/>
         </div>
-
-        <div class="discount-card-celebration-icon">🏷️</div>
-        <p class="eyebrow">Discount unlocked</p>
-        <h2>Discount added!</h2>
-        <p>Your DiscountCard was added to your cart</p>
-    </article>
+        <p class="added-to-cart-feedback-kicker">Removed from cart</p>
+        <h2>Voucher expired</h2>
+    </div>
 </dialog>
 
-<!-- Animation mini fireworks added discount voucher popup -->
-<dialog id="discount-voucher-celebration-popup" class="discount-voucher-celebration-popup">
-    <article class="discount-voucher-celebration-card">
+<!--Discount voucher active badge -->
+<div id="discount-voucher-status-badge" class="discount-voucher-status-badge is-hidden" aria-live="polite">
+    <i class="cil-tag discount-voucher-status-badge-icon" aria-hidden="true"></i>
 
+    <div class="discount-voucher-status-badge-content">
+        <strong id="discount-voucher-status-badge-title">Voucher active</strong>
+        <p id="discount-voucher-status-badge-text">Scan the matching product next</p>
+    </div>
+</div>
+
+<!-- Animation mini fireworks added discount popup -->
+<dialog id="discount-celebration-popup" class="discount-celebration-popup">
+    <article class="discount-celebration-card">
         <div class="fireworks" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
         </div>
 
-        <div class="discount-celebration-icon">🏷️</div>
+        <div class="discount-celebration-icon" aria-hidden="true">🏷️</div>
         <p class="eyebrow">Discount unlocked</p>
-        <h2>Discount added!</h2>
-        <p>Your DiscountCard was added to your cart</p>
+        <h2 id="discount-celebration-title">Discount applied!</h2>
+        <p id="discount-celebration-message">Your discount was added to your cart</p>
     </article>
 </dialog>
 

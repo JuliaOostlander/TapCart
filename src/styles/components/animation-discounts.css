@@ -1,4 +1,4 @@
-.discount-card-celebration-popup {
+.discount-celebration-popup {
     width: min(420px, calc(100% - 28px));
     border: 0;
     border-radius: 34px;
@@ -7,7 +7,7 @@
     box-shadow: none;
 }
 
-.discount-card-celebration-popup::backdrop {
+.discount-celebration-popup::backdrop {
     background:
             radial-gradient(circle at 20% 20%, rgba(255, 224, 181, .70), transparent 30%),
             radial-gradient(circle at 80% 70%, rgba(215, 245, 234, .70), transparent 34%),
@@ -26,18 +26,18 @@
     overflow: hidden;
 }
 
-.discount-card-celebration-popup.is-animating .discount-celebration-card {
+.discount-celebration-popup.is-animating .discount-celebration-card {
     animation: discountCelebrationPop .45s cubic-bezier(.18, .89, .32, 1.28);
 }
 
-.discount-card-celebration-close {
+.discount-celebration-close {
     position: absolute;
     top: 14px;
     right: 14px;
     z-index: 1;
 }
 
-.discount-card-celebration-icon {
+.discount-celebration-icon {
     font-size: 5rem;
     animation: discountCelebrationBounce 900ms ease-in-out infinite;
 }
@@ -76,6 +76,79 @@
     animation-delay: .5s;
 }
 
+
+.discount-voucher-status-badge {
+    position: fixed;
+    top: 76px;
+    right: 16px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: min(360px, calc(100% - 32px));
+    padding: 12px 14px;
+
+    border-radius: 22px;
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 14px 40px rgba(23, 20, 18, .22);
+
+    color: var(--text);
+
+    transition: opacity .2s ease,
+    transform .2s ease,
+    visibility .2s ease;
+}
+
+.discount-voucher-status-badge.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(.98);
+}
+
+.discount-voucher-status-badge:not(.is-hidden) {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.discount-voucher-status-badge-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 999px;
+    background: rgb(255, 196, 60);
+    color: #1f1600;
+    font-size: 1.2rem;
+    box-shadow: 0 8px 20px rgba(255, 196, 60, .38);
+}
+
+.discount-voucher-status-badge-content {
+    min-width: 0;
+}
+
+.discount-voucher-status-badge strong {
+    display: block;
+    line-height: 1.1;
+    font-size: .95rem;
+    font-weight: 900;
+}
+
+.discount-voucher-status-badge p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
 @keyframes discountCelebrationPop {
     from {
         opacity: 0;
@@ -107,5 +180,14 @@
     to {
         transform: scale(1.4);
         opacity: 0;
+    }
+}
+
+@media (max-width: 430px) {
+    .discount-voucher-status-badge {
+        top: 70px;
+        left: 12px;
+        right: 12px;
+        width: auto;
     }
 }

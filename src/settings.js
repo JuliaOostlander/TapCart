@@ -10,11 +10,6 @@ export const appSettings = {
     forceManualCameraSelection: false
 };
 
-export const dataSources = {
-    products: "assets/data/products.json",
-    miniGameFastScanProducts: "assets/data/mini-game-fast-scan-products.json"
-};
-
 export function startOptionalRemoteSettingsListener() {
     // Placeholder for remote control later.
 }

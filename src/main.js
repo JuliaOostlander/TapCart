@@ -1,10 +1,11 @@
 //core
 import {els} from "./dom.js";
 import {appSettings, startOptionalRemoteSettingsListener} from "./settings.js";
-import {dataSources} from "./settings.js";
+import {dataSources, specialEffect} from "./utils/constants.js";
 
 //services
 import {CheckoutService} from "./services/CheckoutService.js";
+import {DiscountVoucherService} from "./services/DiscountVoucherService.js";
 import {ProductService} from "./services/ProductService.js";
 import {QRGeneratorService} from "./services/QRGeneratorService.js";
 import {QRScannerService} from "./services/QRScannerService.js";
@@ -19,6 +20,7 @@ import {LanguageStore} from "./state/LanguageStore.js";
 import {CartView} from "./ui/CartView.js";
 import {CheckoutView} from "./ui/CheckoutView.js";
 import {DiscountCelebrationView} from "./ui/DiscountCelebrationView.js";
+import {DiscountVoucherStatusBadgeView} from "./ui/DiscountVoucherStatusBadgeView.js";
 import {GiftCelebrationView} from "./ui/GiftCelebrationView.js";
 import {ManualProductTestingView} from "./ui/ManualProductTestingView.js";
 import {MiniGameFastScanPopupView} from "./ui/MiniGameFastScanPopupView.js";
@@ -47,7 +49,7 @@ class TapCart {
             scannerResumeTimeoutId: null,
             language: this.languageStore.getLanguage(),
             selectedCameraId: localStorage.getItem("tapcartCameraId"),
-            hasScannedDiscountVoucher: false
+            hasScannedDiscountCard: false
         };
     }
 
@@ -70,10 +72,14 @@ class TapCart {
 
         this.discountCelebrationView = new DiscountCelebrationView(els);
 
+        this.discountVoucherStatusBadgeView = new DiscountVoucherStatusBadgeView(els, {
+            onClose: () => this.unlockScanners()
+        });
+
         this.giftCelebrationView = new GiftCelebrationView(els);
 
         this.manualProductTestingView = new ManualProductTestingView(els, {
-            onAddProduct: productId => this.confirmAddProduct(productId)
+            onAddProduct: productId => this.handleNormalProductScan(productId)
         });
 
         this.miniGameFastScanView = new MiniGameFastScanPopupView(els);
@@ -125,6 +131,8 @@ class TapCart {
             "reader",
             scannedText => this.handleQrScan(scannedText)
         );
+
+        this.discountVoucherService = new DiscountVoucherService(this.productService, this.cartStore);
     }
 
     createStores() {
@@ -266,7 +274,7 @@ class TapCart {
             }
 
             this.lockScanners();
-            this.addedToCartFeedbackPopupView.showProductAdded(product);
+            this.addedToCartFeedbackPopupView.showProductAdded(product, 0);
 
             this.miniGameFastScanView.increaseScore();
             this.miniGameFastScanView.setTargetProduct(
@@ -407,45 +415,109 @@ class TapCart {
         localStorage.setItem("tapcartCameraId", cameraId);
     }
 
-    confirmAddProduct(productId) {
-        const product = this.productService.findById(productId);
-
-        if (!product) {
-            this.toastView.show(`Unknown product: ${productId}`);
-            this.interactionLogStore.record("unknown_product_scanned", {productId});
-            return;
+    addProductById(product) {
+        if (this.productService.isGiftProduct(product)) {
+            this.handleGiftProduct(product);
+        } else if (this.productService.isDiscountCardProduct(product)) {
+            this.handleDiscountCard(product);
+        } else if (this.discountVoucherService.isVoucher(product)) {
+            this.handleDiscountVoucher(product);
+        } else if (this.discountVoucherService.hasPendingVoucher()) {
+            this.handlePendingDiscountVoucher(product);
+        } else {
+            this.handleRegularProduct(product);
         }
-
-        this.lockScanners();
-        this.scannedItemPopupView.open(product);
     }
 
-    addProductById(product) {
+    handleRegularProduct(product) {
         this.cartStore.addProduct(product);
-
         this.renderCart();
 
-        if (this.productService.isGiftProduct(product)) {
-            this.lockScanners();
-            this.giftCelebrationView.show();
-            return;
-        }
-        if (this.productService.isDiscountVoucherProduct(product)) {
-            if(this.hasScannedDiscountCard){
-                this.toastView.show("Already added discount card");
-                this.lockScanners();
-                this.addedToCartFeedbackPopupView.showAlreadyAddedDiscountCard();
-                return;
-            } else{
-                this.hasScannedDiscountCard = true;
-                this.lockScanners();
-                this.discountCelebrationView.show();
-                return;
-            }
-
-        }
         this.lockScanners();
-        this.addedToCartFeedbackPopupView.showProductAdded(product);
+        this.addedToCartFeedbackPopupView.showProductAdded(product, 0);
+    }
+
+    handleGiftProduct(product) {
+        this.cartStore.addProduct(product);
+        this.renderCart();
+
+        this.lockScanners();
+        this.giftCelebrationView.show();
+    }
+
+    handleDiscountCard(product) {
+        if (this.hasAlreadyScannedDiscountCard) {
+            this.toastView.show("Already added discount card");
+            this.lockScanners();
+            this.addedToCartFeedbackPopupView.showAlreadyAddedDiscountCard();
+        } else {
+            this.cartStore.addProduct(product);
+            this.renderCart();
+
+            this.hasAlreadyScannedDiscountCard = true;
+
+            this.lockScanners();
+            this.discountCelebrationView.show({
+                targetProduct: {},
+                discountCardOrVoucher: specialEffect.DISCOUNT_CARD
+            });
+        }
+    }
+
+    handleDiscountVoucher(product) {
+        if (this.cartStore.productSavedInCart(product.id) != null) {
+            this.lockScanners();
+            this.addedToCartFeedbackPopupView.showAlreadyAddedUsedDiscountVoucher();
+        } else {
+            this.cartStore.addProduct(product);
+            this.renderCart();
+
+            const result = this.discountVoucherService.activate(product);
+            this.lockScanners();
+            this.discountVoucherStatusBadgeView.show(result.targetProduct);
+            this.lockScanners();
+            this.addedToCartFeedbackPopupView.showProductAdded(product, 0);
+        }
+    }
+
+    handlePendingDiscountVoucher(product) {
+        this.cartStore.addProduct(product);
+        this.renderCart();
+
+        const voucherProductMatchResult = this.discountVoucherService.checkVoucherProductMatch(product);
+        if (voucherProductMatchResult.status === "none") {
+            this.discountVoucherStatusBadgeView.hide();
+            this.discountVoucherService.resetPendingVoucher();
+
+            this.lockScanners();
+            this.addedToCartFeedbackPopupView.showProductAdded(product, 0);
+        } else if (voucherProductMatchResult.status === "mismatch") {
+            this.toastView.show(
+                "Voucher expired — wrong product scanned",
+                appSettings.animationDurationMs + appSettings.easterEggCelebrationDurationMs + appSettings.easterEggCelebrationDurationMs
+            );
+            this.cartStore.removeItem(voucherProductMatchResult.voucher.id);
+            this.renderCart();
+
+            this.lockScanners();
+            this.addedToCartFeedbackPopupView.showProductAdded(product, appSettings.easterEggCelebrationDurationMs);
+
+            this.discountVoucherStatusBadgeView.hide();
+            this.lockScanners();
+            this.discountVoucherStatusBadgeView.showExpiredVoucherFeedbackPopup();
+        } else if (voucherProductMatchResult?.status === "matched") {
+            this.lockScanners();
+            this.addedToCartFeedbackPopupView.showProductAdded(product, appSettings.easterEggCelebrationDurationMs);
+
+            this.lockScanners();
+            this.cartStore.addVoucherToProduct(product, voucherProductMatchResult);
+            this.renderCart();
+            this.discountCelebrationView.show({
+                targetProduct: voucherProductMatchResult.targetProduct,
+                discountCardOrVoucher: "discountVoucher"
+            });
+            this.discountVoucherStatusBadgeView.hide();
+        }
     }
 
     changeQuantity(productId, delta) {

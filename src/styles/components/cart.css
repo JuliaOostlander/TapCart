@@ -16,7 +16,7 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
         "image name quantity"
-        "image details quantity";
+        "image details details";
     gap: 4px 12px;
     align-items: center;
     padding: 10px;
@@ -87,9 +87,63 @@
 
 .cart-item-details {
     grid-area: details;
+    min-width: 0;
     margin: 0;
     color: var(--muted);
-    font-size: .9rem;
+    font-size: .8rem;
+}
+
+.cart-item-price-line {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.cart-item-price {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.cart-item-meta {
+    color: var(--muted);
+    white-space: nowrap;
+    font-size: .8rem;
+}
+
+.cart-item-details .discounted-coin-price {
+    justify-content: flex-start;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.cart-item-details .discounted-coin-price-current {
+    font-size: 1em;
+}
+
+.cart-item-details .discounted-coin-price-original {
+    font-size: 0.9em;
+}
+
+.cart-item-discount-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    margin-top: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 196, 60, .16);
+    color: #7a5200;
+    font-size: .76rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.cart-item-discount-label i {
+    font-size: .9em;
 }
 
 .cart-item button {
@@ -105,14 +159,14 @@
     border-radius: 999px;
     background: var(--accent-soft);
     text-align: center;
-    font-weight: 900;
+    font-weight: 1000;
 }
 
 .quantity-controls.is-disabled {
-    opacity: .45;
+    opacity: .35;
 }
 
-.quantity-controls.is-disabled .quantity-button {
+.quantity-controls.is-disabled .quantity-button-increase .quantity-button-decrease {
     cursor: not-allowed;
 }
 
@@ -130,15 +184,6 @@
     margin-top: 8px;
 }
 
-.remove-button.is-disabled {
-    opacity: .45;
-}
-
-.remove-button.is-disabled .remove-button {
-    cursor: not-allowed;
-}
-
-
 .section-header-cart {
     display: flex;
     align-items: flex-start;
@@ -150,12 +195,11 @@
     min-width: 0;
 }
 
-
 .coin-price {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1;
     white-space: nowrap;
 }
@@ -169,6 +213,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: flex-end;
+}
+
+.cart-item-category {
+    color: var(--muted);
 }
 
 .discounted-coin-price {
@@ -213,6 +261,10 @@
 
 .discounted-coin-price-current .coin-price {
     font-weight: 950;
+}
+
+.cart-item-category {
+    color: var(--muted);
 }
 
 .cart-footer {

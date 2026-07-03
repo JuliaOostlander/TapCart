@@ -1,10 +1,13 @@
 import {appSettings} from "../settings.js";
+import {specialEffect} from "../utils/constants.js";
 
 export class DiscountCelebrationView {
     constructor(elements, handlers = {}) {
         this.handlers = handlers;
 
-        this.popup = elements.discountCardCelebrationPopup;
+        this.popup = elements.discountCelebrationPopup;
+        this.popupTitle = elements.discountCelebrationTitle;
+        this.popupMessage = elements.discountCelebrationMessage;
 
         this.timeoutId = null;
     }
@@ -16,8 +19,9 @@ export class DiscountCelebrationView {
         });
     }
 
-    show() {
+    show({targetProduct, discountCardOrVoucher} = {}) {
         this.clearAutoHideTimer();
+        this.updateContent(targetProduct, discountCardOrVoucher);
 
         if (!this.popup.open) {
             this.popup.showModal();
@@ -28,6 +32,21 @@ export class DiscountCelebrationView {
         this.timeoutId = window.setTimeout(() => {
             this.hide();
         }, appSettings.easterEggCelebrationDurationMs);
+    }
+
+    updateContent(targetProduct, discountCardOrVoucher) {
+        const productName = targetProduct?.name ?? "the product";
+
+        if (discountCardOrVoucher === specialEffect.DISCOUNT_CARD) {
+            this.popupTitle.textContent = `Discount added!`;
+            this.popupMessage.textContent = `Your DiscountCard was added to your cart`;
+        } else if (discountCardOrVoucher === specialEffect.DISCOUNT_VOUCHER) {
+            this.popupTitle.textContent = `Discount applied to ${productName}!`;
+            this.popupMessage.textContent = `Your voucher was used for ${productName}`;
+        } else {
+            console.error('Item should be either \'discountCard\' or \'discountVoucher\'');
+            this.popupMessage.textContent = `Discount added`;
+        }
     }
 
     hide() {

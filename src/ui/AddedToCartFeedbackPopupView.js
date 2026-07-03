@@ -14,7 +14,7 @@ export class AddedToCartFeedbackPopupView {
         this.timeoutId = null;
     }
 
-    showProductAdded(product) {
+    showProductAdded(product, possibleAdditionalWaitingDuration) {
         this.show({
             // image: product.image,
             image: "./assets/images/product-added.png",
@@ -22,7 +22,7 @@ export class AddedToCartFeedbackPopupView {
             category: product.category,
             kicker: "Added to cart",
             name: product.name
-        });
+        }, possibleAdditionalWaitingDuration);
     }
 
     showWrongProduct() {
@@ -32,7 +32,7 @@ export class AddedToCartFeedbackPopupView {
             category: "",
             kicker: "Not added to cart",
             name: "Wrong product"
-        });
+        }, 0);
     }
 
     showAlreadyAddedDiscountCard() {
@@ -42,10 +42,20 @@ export class AddedToCartFeedbackPopupView {
             category: "",
             kicker: "Not added to cart",
             name: "Already added discount card"
-        });
+        }, 0);
     }
 
-    show({image, imageAlt, category, kicker, name}) {
+    showAlreadyAddedUsedDiscountVoucher() {
+        this.show({
+            image: "./assets/images/wrong-product.png",
+            imageAlt: "Wrong product",
+            category: "",
+            kicker: "Not added to cart",
+            name: "Already used discount voucher"
+        }, 0);
+    }
+
+    show({image, imageAlt, category, kicker, name}, possibleAdditionalWaitingDuration) {
         window.clearTimeout(this.timeoutId);
 
         this.image.src = image;
@@ -62,7 +72,7 @@ export class AddedToCartFeedbackPopupView {
 
         this.timeoutId = window.setTimeout(
             () => this.close(),
-            appSettings.animationDurationMs
+            appSettings.animationDurationMs + possibleAdditionalWaitingDuration
         );
     }
 

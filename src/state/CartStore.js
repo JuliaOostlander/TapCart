@@ -10,14 +10,30 @@ export class CartStore {
         return this.items;
     }
 
-    addProduct(product) {
+    addProduct(product, options = {}) {
         const existingItem = this.items.find(item => item.id === product.id);
 
         if (existingItem) {
             existingItem.quantity += 1;
+
+            if (options.appliedVoucher && !existingItem.appliedVoucher) {
+                existingItem.appliedVoucher = options.appliedVoucher;
+            }
         } else {
-            this.items.push({id: product.id, quantity: 1});
+            this.items.push(
+                {
+                    id: product.id,
+                    quantity: 1,
+                    appliedVoucher: options.appliedVoucher ?? null
+                });
         }
+
+        this.saveCart();
+    }
+
+    addVoucherToProduct(product, appliedVoucher) {
+        const existingItem = this.items.find(item => item.id === product.id);
+        existingItem.appliedVoucher = appliedVoucher.voucher;
 
         this.saveCart();
     }
@@ -36,8 +52,29 @@ export class CartStore {
     }
 
     removeItem(productId) {
+        const itemToRemove = this.items.find(item => item.id === productId);
+        const linkedVoucherId = itemToRemove.appliedVoucher?.id;
+
+        if (linkedVoucherId) {
+            this.items = this.items.filter(item => item.id !== linkedVoucherId);
+        }
+        this.items = this.items.map(item => {
+            if (item.appliedVoucher?.id !== productId) {
+                return item;
+            }
+
+            return {
+                ...item,
+                appliedVoucher: null
+            };
+        });
+
         this.items = this.items.filter(item => item.id !== productId);
         this.saveCart();
+    }
+
+    productSavedInCart(productId) {
+        return this.items.find(cartItem => cartItem.id === productId);
     }
 
     clearChart() {

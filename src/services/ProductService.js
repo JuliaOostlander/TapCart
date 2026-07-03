@@ -1,3 +1,5 @@
+import {specialEffect} from "../utils/constants.js";
+
 export class ProductService {
     constructor(productsUrl) {
         this.productsUrl = productsUrl;
@@ -40,20 +42,30 @@ export class ProductService {
 
     hydrateCartItems(cartItems) {
         return cartItems
-            .map(item => ({...this.findById(item.id), quantity: item.quantity}))
-            .filter(item => item.id);
+            .map(cartItem => {
+                const product = this.findById(cartItem.id);
+
+                if (!product) return null;
+
+                return {
+                    ...product,
+                    quantity: cartItem.quantity,
+                    appliedVoucher: cartItem.appliedVoucher ?? null
+                };
+            })
+            .filter(Boolean);
     }
 
     isGiftProduct(product) {
-        return product?.specialEffect === "easterEgg";
+        return product?.specialEffect === specialEffect.EASTER_EGG;
     }
 
-    isDiscountVoucherProduct(product) {
-        return product?.specialEffect == "discountVoucher";
+    isDiscountCardProduct(product) {
+        return product?.specialEffect == specialEffect.DISCOUNT_CARD;
     }
 
     getRandomProduct() {
         const index = Math.floor(Math.random() * this.getTotalAmountOfProducts());
-        return this.findByIndex(index); //.products[index];
+        return this.findByIndex(index);
     }
 }

@@ -1,4 +1,5 @@
-import {formatCoins, createCoinAmountHtml, createDiscountedCoinAmountHtml} from "../utils/formatters.js";
+import {createCoinAmountHtml, createDiscountedCoinAmountHtml} from "../utils/formatters.js";
+import {DiscountType, specialEffect} from "../utils/constants.js";
 
 export class CartView {
     constructor(elements, handlers = {}) {
@@ -29,8 +30,12 @@ export class CartView {
     }
 
     createCartItemHtml(item) {
-        const isGiftItem = item.specialEffect === "easterEgg";
-        const isDiscountItem = item.specialEffect === "discountVoucher";
+        const isGiftItem = item.specialEffect === specialEffect.EASTER_EGG;
+        const isDiscountCard = item.specialEffect === specialEffect.DISCOUNT_CARD;
+        const isDiscountVoucher = item.specialEffect === specialEffect.DISCOUNT_VOUCHER;
+        const hasVoucherDiscount = this.hasVoucherDiscount(item);
+
+        const priceHtml = this.createCartItemPriceHtml(item);
 
         return `
             <article class="cart-item">
@@ -41,19 +46,35 @@ export class CartView {
                     </button>
                 </div>
                 
-                <p class="cart-item-details">
-                    <span class="coin-price">
-                        <i class="cil-money coin-icon" aria-hidden="true"></i>
-                        <span>${formatCoins(item.price)} each · ${item.category}</span>
-                    </span>
-                </p>
+                <div class="cart-item-details">
+                    <div class="cart-item-price-line">
+                        <span class="cart-item-price">
+                            ${priceHtml}
+                        </span>
                 
-                <div class="quantity-controls ${isGiftItem || isDiscountItem ? "is-disabled" : ""}">
+                        <span class="cart-item-meta">
+                            each · ${item.category}
+                        </span>
+                    </div>
+                
+                    ${
+            hasVoucherDiscount
+                ?
+                `<div class="cart-item-discount-label">
+                                <i class="cil-tag" aria-hidden="true"></i>
+                                Voucher applied
+                            </div>`
+                :
+                ""
+        }
+                </div>
+                
+                <div class="quantity-controls ${isGiftItem || isDiscountCard || isDiscountVoucher ? "is-disabled" : ""}">
                     <button
-                        class="button quantity-button"
+                        class="button quantity-button-decrease"
                         data-action="decrease"
                         data-product-id="${item.id}"
-                        ${isGiftItem || isDiscountItem ? "disabled" : ""}
+                        ${isGiftItem || isDiscountCard ? "disabled" : ""}
                         type="button"
                         aria-label="Decrease quantity"
                     >
@@ -63,10 +84,10 @@ export class CartView {
                     <span>${item.quantity}</span>
                     
                     <button
-                        class="button quantity-button"
+                        class="button quantity-button-increase"
                         data-action="increase"
                         data-product-id="${item.id}"
-                        ${isGiftItem || isDiscountItem ? "disabled" : ""}
+                        ${isGiftItem || isDiscountCard || isDiscountVoucher ? "disabled" : ""}
                         type="button"
                         aria-label="Increase quantity"
                     >
@@ -119,10 +140,21 @@ export class CartView {
     updateTotals(hydratedItems) {
         const count = hydratedItems.reduce((sum, item) => sum + item.quantity, 0);
         const total = hydratedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const hasDiscountCard = hydratedItems.some(item => item.specialEffect === "discount");
+        const hasDiscountCard = hydratedItems.some(item => item.specialEffect === specialEffect.DISCOUNT_CARD);
+        const hasDiscountVoucher = hydratedItems.some(item => item.appliedVoucher != null);
 
         this.cartCount.textContent = `${count} ${count === 1 ? "product" : "products"}`;
 
+        if (hasDiscountVoucher) {
+            const discountedTotal = hydratedItems.reduce((sum, item) => sum + this.getUnitPrice(item) * item.quantity, 0);
+            this.totalPrice.innerHTML = createDiscountedCoinAmountHtml(total, discountedTotal);
+            if (hasDiscountCard) {
+                const doubleDiscountedTotal = this.getDiscountedTotal(discountedTotal);
+                this.totalPrice.innerHTML = createDiscountedCoinAmountHtml(total, doubleDiscountedTotal);
+                return;
+            }
+            return;
+        }
         if (hasDiscountCard) {
             const discountedTotal = this.getDiscountedTotal(total);
             this.totalPrice.innerHTML = createDiscountedCoinAmountHtml(total, discountedTotal);
@@ -132,9 +164,52 @@ export class CartView {
         this.totalPrice.innerHTML = createCoinAmountHtml(total);
     }
 
+    getUnitPrice(item) {
+        if (this.hasVoucherDiscount(item)) {
+            return this.getDiscountedUnitPrice(item);
+        } else {
+            return item.price;
+        }
+    }
+
     getDiscountedTotal(total) {
         const discountRate = 0.05;
 
         return total * (1 - discountRate);
+    }
+
+    hasVoucherDiscount(item) {
+        return Boolean(item.appliedVoucher);
+    }
+
+    getVoucherDiscountAmount(item) {
+        if (!item.appliedVoucher?.discount) return 0;
+
+        const discount = item.appliedVoucher.discount;
+
+        if (discount.type === DiscountType.PERCENT) {
+            return item.price * (discount.value / 100);
+        }
+
+        if (discount.type === DiscountType.AMOUNT) {
+            return Math.min(item.price, discount.value);
+        }
+
+        return 0;
+    }
+
+    getDiscountedUnitPrice(item) {
+        return Math.max(0, item.price - this.getVoucherDiscountAmount(item));
+    }
+
+    createCartItemPriceHtml(item) {
+        if (!this.hasVoucherDiscount(item)) {
+            return createCoinAmountHtml(item.price);
+        }
+
+        return createDiscountedCoinAmountHtml(
+            item.price,
+            this.getDiscountedUnitPrice(item)
+        );
     }
 }
