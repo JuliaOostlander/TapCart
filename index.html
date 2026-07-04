@@ -392,15 +392,46 @@
 <!-- Product details popup -->
 <dialog id="product-popup" class="product-popup">
     <button id="close-popup" class="popup-close" aria-label="Close details">×</button>
-    <img id="popup-image" alt=""/>
+
+    <div class="popup-media">
+        <img id="popup-image" class="popup-image" alt=""/>
+        <div id="popup-tags" class="product-feature-icon-list" aria-label="Product features"></div>
+    </div>
+
     <div class="popup-body">
-        <p id="popup-category" class="eyebrow"></p>
-        <h2 id="popup-name"></h2>
-        <p id="popup-description"></p>
-        <div class="popup-meta">
-            <span id="popup-price"></span>
-            <span id="popup-id"></span>
+        <div class="popup-kicker-row">
+            <p id="popup-category" class="eyebrow"></p>
+
+            <span class="popup-origin">
+                <i class="cil-location-pin" aria-hidden="true"></i>
+                <span id="popup-origin"></span>
+            </span>
         </div>
+
+        <h2 id="popup-name"></h2>
+        <p id="popup-description" class="popup-description"></p>
+
+        <div class="popup-meta">
+            <span id="popup-price" class="popup-price"></span>
+            <div id="popup-allergens" class="product-chip-list product-allergen-list"></div>
+        </div>
+
+        <section id="popup-nutrition-info-section" class="product-nutrition-info-section">
+            <div class="product-popup-divider"></div>
+
+            <div id="popup-nutri-score-item" class="popup-nutri-score-row">
+                <span class="nutrition-label"></span>
+                <img id="popup-nutri-score-image" alt="Nutri-Score"/>
+            </div>
+
+            <section id="popup-nutrition-section" class="product-popup-section">
+                <h3>
+                    <i class="cil-list" aria-hidden="true"></i>
+                    Nutrition per 100g
+                </h3>
+                <dl id="popup-nutrition" class="nutrition-list"></dl>
+            </section>
+        </section>
     </div>
 </dialog>
 
@@ -528,7 +559,8 @@
 <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
 <!-- fireworks-js: window.Fireworks for gift celebration effects -->
 <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.x/dist/index.umd.js"></script>
-
+<!-- iconify: icons for product features -->
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 
 <!-- App entry point -->
 <script type="module" src="src/main.js"></script>

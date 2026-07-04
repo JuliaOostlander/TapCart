@@ -7,42 +7,317 @@
     box-shadow: var(--shadow);
 }
 
+.product-popup[open] {
+    display: flex;
+    flex-direction: column;
+}
+
 .product-popup::backdrop {
     background: rgba(0, 0, 0, .42);
     backdrop-filter: blur(5px);
 }
 
-.product-popup img {
+.popup-media {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.popup-image {
     width: 100%;
-    height: 230px;
+    height: clamp(160px, 28vh, 220px);
     object-fit: cover;
     display: block;
 }
 
 .popup-body {
+    min-height: 0;
+    overflow-y: auto;
     padding: 20px;
-}
-
-.popup-body h2 {
-    font-size: 1.8rem;
+    -webkit-overflow-scrolling: touch;
 }
 
 .popup-close {
     position: absolute;
     top: 12px;
     right: 12px;
+    z-index: 2;
     width: 40px;
     height: 40px;
     border: 0;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .88);
     font-size: 1.4rem;
+    box-shadow: 0 8px 24px rgba(23, 20, 18, .16);
+}
+
+.product-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+
+    background: rgba(255, 196, 60, 0.85);
+    color: #1f1600;
+
+    border: 2px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 8px 22px rgba(23, 20, 18, .28);
+
+    line-height: 1;
+}
+
+.product-feature-icon iconify-icon {
+    display: block;
+    color: currentColor;
+    line-height: 1;
+    font-size: 26px;
+    filter: drop-shadow(0 0 0 currentColor);
+}
+
+.product-feature-icon iconify-icon svg {
+    display: block;
+}
+
+.product-feature-icon i {
+    color: var(--accent);
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.popup-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.popup-kicker-row .eyebrow {
+    margin: 0;
+}
+
+.popup-origin {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    min-width: 0;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.popup-origin i {
+    color: var(--accent);
+    font-size: .9rem;
+}
+
+.popup-body h2 {
+    margin: 4px 0 8px;
+    font-size: clamp(1.45rem, 7vw, 1.8rem);
+    line-height: 1;
+}
+
+.popup-description {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.45;
 }
 
 .popup-meta {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 10px;
+}
+
+.popup-price {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    flex-shrink: 0;
+    color: var(--text);
+    font-weight: 900;
+}
+
+.product-allergen-list {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.product-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.product-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+
+    padding: 6px 9px;
+    border-radius: 999px;
+
+    background: rgba(0, 0, 0, .05);
+    color: var(--text);
+
+    font-size: .78rem;
+    font-weight: 850;
+}
+
+.product-chip-warning {
+    background: rgba(220, 53, 69, .1);
+    color: var(--danger);
+}
+
+.product-chip-safe {
+    background: rgba(255, 196, 60, .16);
+    color: #7a5200;
+}
+
+.product-popup-divider {
+    height: 1px;
+    margin: 18px 0 14px;
+    background: var(--line);
+}
+
+.popup-nutri-score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.nutrition-label {
     color: var(--muted);
-    font-weight: 800;
-    margin-top: 18px;
+    font-size: .82rem;
+    font-weight: 900;
+}
+
+.popup-nutri-score-row img {
+    display: block;
+    width: 68px;
+    height: auto;
+    object-fit: contain;
+}
+
+.product-popup-section {
+    margin-top: 0;
+}
+
+.product-popup-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 8px;
+    font-size: .95rem;
+}
+
+.product-popup-section h3 i {
+    color: var(--accent);
+}
+
+.nutrition-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-bottom: 4px;
+}
+
+.nutrition-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: .88rem;
+}
+
+.nutrition-row:last-child {
+    border-bottom: 0;
+}
+
+.nutrition-row dt {
+    color: var(--muted);
+    font-weight: 750;
+}
+
+.nutrition-row dd {
+    margin: 0;
+    font-weight: 900;
+}
+
+.product-feature-icon-list {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    flex-wrap: wrap;
+
+    pointer-events: none;
+}
+
+.product-feature-icon-list:empty {
+    display: none;
+}
+
+@media (max-width: 360px) {
+    .popup-body {
+        padding: 18px;
+    }
+
+    .popup-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .product-allergen-list {
+        justify-content: flex-start;
+    }
+
+    .popup-nutri-score-row img {
+        width: 62px;
+    }
+
+    .product-feature-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .product-feature-icon iconify-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .product-feature-mask-icon {
+        width: 19px;
+        height: 19px;
+    }
+
+    .product-feature-icon img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .popup-origin {
+        max-width: 45%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }

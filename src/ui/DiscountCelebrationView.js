@@ -12,13 +12,6 @@ export class DiscountCelebrationView {
         this.timeoutId = null;
     }
 
-    bindEvents() {
-        this.popup.addEventListener("close", () => {
-            this.clearAutoHideTimer();
-            this.handlers.onClose?.();
-        });
-    }
-
     show({targetProduct, discountCardOrVoucher} = {}) {
         this.clearAutoHideTimer();
         this.updateContent(targetProduct, discountCardOrVoucher);
@@ -30,7 +23,7 @@ export class DiscountCelebrationView {
         this.restartAnimation();
 
         this.timeoutId = window.setTimeout(() => {
-            this.hide();
+            this.close();
         }, appSettings.easterEggCelebrationDurationMs);
     }
 
@@ -49,12 +42,13 @@ export class DiscountCelebrationView {
         }
     }
 
-    hide() {
+    close() {
         this.clearAutoHideTimer();
 
         if (this.popup.open) {
             this.popup.close();
         }
+        this.handlers.onClose?.();
     }
 
     restartAnimation() {

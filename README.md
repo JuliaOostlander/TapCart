@@ -13,9 +13,9 @@ A browser-based self-scan shopping cart prototype. Users can open the website on
 - Adjust cart quantities and/or remove items
 - Popup displaying detailed product information
 - User feedback and confirmations through popups
-- Special effects for gift-products 
+- Special effects for gift-products and discounts
 - Checkout dialog with generated QR code representing the cart
-- Responsive layout for (mainly) phones, tables, and computers
+- Responsive layout for (mainly) phones, tablets, and computers
 - Manual product management page for testing
 - Mini games (scan as much and as fast as possible within the given time) 
 
@@ -87,9 +87,9 @@ Matching product:
 
 ### Checkout QR payload
 
-Checkout QR codes represent the current contents of the virtual cart and can be scanned by a checkout terminal to reconstruct the cart . 
+Checkout QR codes represent the current contents of the virtual cart and can be scanned by a checkout terminal to reconstruct the cart. 
 
-### Example Checkout QR
+#### Example Checkout QR
 
 ```json
 {
@@ -113,7 +113,7 @@ A live version is currently hosted using GitHub Pages, accessible through: https
 
 ## Generative AI disclosure
 
-Generative AI, specifically ChatGPT, was consulted for some simple brainstorming, starting points through initial class and file structures and task-specific code snippets/CSS generation, and debugging, and for the creation of the images/generation.
+Generative AI, specifically ChatGPT, was consulted for some simple brainstorming, starting points through initial class and file structures, task-specific code snippets/CSS generation, debugging, and for the creation of the images/animations and product descriptions.
 
 ## License
 

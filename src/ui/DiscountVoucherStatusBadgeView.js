@@ -12,15 +12,11 @@ export class DiscountVoucherStatusBadgeView {
     }
 
     show(targetProduct) {
-        console.log('showing discount voucher pill');
         const targetName = targetProduct?.name ?? "the matching product";
-        console.log('targetName: ', targetName);
 
         this.statusText.textContent = `Scan ${targetName} next`;
-        console.log('statusText.textContext: ', this.statusText.textContent);
         this.statusTitle.textContent = `${targetName} voucher active`;
         this.statusBadge.classList.remove("is-hidden");
-        console.log('removed is-hidden');
     }
 
     hide() {
@@ -28,7 +24,6 @@ export class DiscountVoucherStatusBadgeView {
     }
 
     showExpiredVoucherFeedbackPopup() {
-        console.log('showing epxired voucher feedback popup');
         window.clearTimeout(this.timeoutId);
 
         if (!this.expiredVoucherFeedbackPopup.open) {

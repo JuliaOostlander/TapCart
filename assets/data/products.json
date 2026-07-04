@@ -84,13 +84,13 @@
     "specialEffect": "discountVoucher"
   },
   {
-    "id": "voucher-apples-001",
+    "id": "voucher-apple-001",
     "name": "25% off Apples",
     "category": "Voucher",
     "price": 0,
     "description": "Scan this voucher, then scan Apples next",
     "image": "assets/images/discount-voucher-apples.png",
-    "appliesToProductId": "apples-001",
+    "appliesToProductId": "apple-001",
     "discount": {
       "type": "percent",
       "value": 25
@@ -537,7 +537,7 @@
     "price": 2.19,
     "category": "Vegetables",
     "description": "Sweet cherry tomatoes with a juicy bite. Great for salads, pasta, lunchboxes, or roasting with olive oil and herbs.",
-    "image": "https://images.unsplash.com/photo-1546470427-e26264be0b0d?auto=format&fit=crop&w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1467020323552-36f7bf0e30e6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     "specialEffect": "none",
     "allergens": [],
     "nutriScore": "A",
@@ -618,7 +618,7 @@
     "price": 2.89,
     "category": "Vegetables",
     "description": "Naturally sweet potatoes with orange flesh. Perfect for roasting, mashing, soups, fries, or hearty traybakes.",
-    "image": "https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1584699006710-3ad3b82fce7f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     "specialEffect": "none",
     "allergens": [],
     "nutriScore": "A",
@@ -841,7 +841,7 @@
       "vegan",
       "vegetarian",
       "plant-based",
-      "dairy-free"
+      "lactose-free"
     ],
     "countryOfOrigin": "Italy",
     "nutrition": {
@@ -967,7 +967,7 @@
     "price": 2.49,
     "category": "Snacks",
     "description": "Crispy potato crisps seasoned with sea salt. A classic savory snack for sharing, movie nights, picnics, or lunchbox treats.",
-    "image": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1641693148759-843d17ceac24?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     "specialEffect": "none",
     "allergens": [],
     "nutriScore": "D",
@@ -1053,7 +1053,7 @@
     "price": 3.19,
     "category": "Snacks",
     "description": "Chewy granola bars with oats and honey. Easy to carry for school, work, travel, or a quick energy boost.",
-    "image": "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=800&q=80",
+    "image": "https://plus.unsplash.com/premium_photo-1726567910881-8130e305bfdd?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     "specialEffect": "none",
     "allergens": [
       "gluten",
@@ -1225,7 +1225,7 @@
     "price": 1.89,
     "category": "Snacks",
     "description": "Crunchy mini pretzels with a salty finish. A simple savory snack for parties, lunchboxes, or afternoon cravings.",
-    "image": "https://images.unsplash.com/photo-1563901935883-cb61f5d49be4?auto=format&fit=crop&w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1583189774117-0d355da61fac?q=80&w=686&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?auto=format&fit=crop&w=800&q=80",
     "specialEffect": "none",
     "allergens": [
       "gluten"
@@ -1500,7 +1500,7 @@
     "price": 4.79,
     "category": "Pantry",
     "description": "Golden wildflower honey with a floral sweetness. Lovely in tea, yogurt, porridge, baking, or drizzled over toast.",
-    "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1587049352851-8d4e89133924?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     "specialEffect": "none",
     "allergens": [],
     "nutriScore": "D",
@@ -1879,8 +1879,6 @@
     ],
     "nutriScore": "A",
     "tags": [
-      "vegetarian",
-      "vegan",
       "high-fiber",
       "bakery"
     ],
@@ -2038,7 +2036,7 @@
     "price": 2.35,
     "category": "Drinks",
     "description": "Creamy oat milk for coffee, cereal, smoothies, or baking. A mild plant-based option with a naturally smooth texture.",
-    "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1574343193689-93e01f51291e?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     "specialEffect": "none",
     "allergens": [
       "gluten"
@@ -2048,7 +2046,7 @@
       "vegan",
       "vegetarian",
       "plant-based",
-      "dairy-free"
+      "lactose-free"
     ],
     "countryOfOrigin": "Sweden",
     "nutrition": {
@@ -2153,7 +2151,7 @@
     "price": 3.49,
     "category": "Dairy",
     "description": "Crumbly feta cheese with a salty, tangy flavor. Great in Greek salads, wraps, pasta bowls, roasted vegetables, or omelets.",
-    "image": "https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1559561853-08451507cbe7?q=80&w=1257&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     "specialEffect": "none",
     "allergens": [
       "milk"
@@ -2201,6 +2199,197 @@
       "sugars": 2,
       "protein": 22,
       "salt": 0.8
+    }
+  },
+  {
+    "id": "whisk-001",
+    "name": "Kitchen Whisk",
+    "price": 3.49,
+    "category": "Household",
+    "description": "A simple kitchen whisk for mixing sauces, beating eggs, whipping cream, and preparing pancake or cake batter. A useful non-food kitchen tool for everyday cooking.",
+    "image": "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "N/A",
+    "tags": [
+      "kitchen",
+      "cooking",
+      "non-food",
+      "utensil"
+    ],
+    "countryOfOrigin": "China",
+    "nutrition": {
+      "energyKcal": 0,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0,
+      "salt": 0
+    }
+  },
+  {
+    "id": "adhesive-tape-001",
+    "name": "Adhesive Tape Roll",
+    "price": 1.29,
+    "category": "Household",
+    "description": "A single roll of regular clear adhesive tape for wrapping, repairing paper, sealing envelopes, and general home or office use.",
+    "image": "https://images.unsplash.com/photo-1588600573591-04f3f9f3f389?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "N/A",
+    "tags": [
+      "office",
+      "household",
+      "non-food",
+      "stationery"
+    ],
+    "countryOfOrigin": "Germany",
+    "nutrition": {
+      "energyKcal": 0,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0,
+      "salt": 0
+    }
+  },
+  {
+    "id": "jumbo-filter-coffee-001",
+    "name": "Jumbo Filter Coffee Grind",
+    "price": 4.29,
+    "category": "Drinks",
+    "description": "Ground filter coffee in a medium roast style, suitable for filter coffee machines. A practical everyday coffee option inspired by Dutch supermarket own-brand coffee.",
+    "image": "https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "B",
+    "tags": [
+      "coffee",
+      "caffeinated",
+      "filter-coffee",
+      "pantry"
+    ],
+    "countryOfOrigin": "Netherlands",
+    "nutrition": {
+      "energyKcal": 2,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0.2,
+      "salt": 0
+    }
+  },
+  {
+    "id": "red-permanent-marker-001",
+    "name": "Red Permanent Marker",
+    "price": 1.99,
+    "category": "Household",
+    "description": "A red permanent marker for labeling boxes, writing on labels, marking plastic, or making visible notes around the home, office, or classroom.",
+    "image": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "N/A",
+    "tags": [
+      "stationery",
+      "office",
+      "non-food",
+      "marker"
+    ],
+    "countryOfOrigin": "Germany",
+    "nutrition": {
+      "energyKcal": 0,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0,
+      "salt": 0
+    }
+  },
+  {
+    "id": "flow-magazine-001",
+    "name": "Flow Magazine",
+    "price": 7.99,
+    "category": "Magazines",
+    "description": "A single issue of Flow magazine, focused on creativity, reflection, paper, mindful living, and inspiring stories. A nice non-food item for relaxed reading.",
+    "image": "https://images.unsplash.com/photo-1585241936939-be4099591252?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "N/A",
+    "tags": [
+      "magazine",
+      "reading",
+      "non-food",
+      "creative"
+    ],
+    "countryOfOrigin": "Netherlands",
+    "nutrition": {
+      "energyKcal": 0,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0,
+      "salt": 0
+    }
+  },
+  {
+    "id": "filled-mint-chewing-gum-001",
+    "name": "Filled Fresh Mint Chewing Gum",
+    "price": 1.89,
+    "category": "Snacks",
+    "description": "Fresh mint chewing gum with a liquid-filled center for an extra burst of mint flavor. Convenient for freshening breath after meals or while on the go.",
+    "image": "https://images.unsplash.com/photo-1603974372039-adc49044b6bd?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [
+      "may contain soy"
+    ],
+    "nutriScore": "C",
+    "tags": [
+      "mint",
+      "fresh-breath",
+      "sugar-free",
+      "portable"
+    ],
+    "countryOfOrigin": "Netherlands",
+    "nutrition": {
+      "energyKcal": 165,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 68,
+      "sugars": 0.2,
+      "protein": 0,
+      "salt": 0.02
+    }
+  },
+  {
+    "id": "still-water-1-5l-001",
+    "name": "Still Water 1.5L",
+    "price": 0.89,
+    "category": "Drinks",
+    "description": "A 1.5 liter bottle of still water for everyday hydration. Suitable for home, school, work, sports, travel, or keeping in the fridge.",
+    "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "A",
+    "tags": [
+      "water",
+      "hydrating",
+      "sugar-free",
+      "vegan"
+    ],
+    "countryOfOrigin": "Netherlands",
+    "nutrition": {
+      "energyKcal": 0,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0,
+      "salt": 0
     }
   }
 ]

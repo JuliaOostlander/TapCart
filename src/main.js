@@ -70,7 +70,9 @@ class TapCart {
             onConfirm: () => this.generateCheckoutQr()
         });
 
-        this.discountCelebrationView = new DiscountCelebrationView(els);
+        this.discountCelebrationView = new DiscountCelebrationView(els, {
+            onClose: () => this.unlockScanners()
+        });
 
         this.discountVoucherStatusBadgeView = new DiscountVoucherStatusBadgeView(els, {
             onClose: () => this.unlockScanners()
@@ -163,7 +165,6 @@ class TapCart {
     bindEvents() {
         this.cartView.bindEvents();
         this.checkoutView.bindEvents();
-        this.discountCelebrationView.bindEvents();
         this.manualProductTestingView.bindEvents();
         this.productDetailsPopupView.bindEvents();
         this.scannedItemPopupView.bindEvents();
@@ -475,7 +476,6 @@ class TapCart {
             const result = this.discountVoucherService.activate(product);
             this.lockScanners();
             this.discountVoucherStatusBadgeView.show(result.targetProduct);
-            this.lockScanners();
             this.addedToCartFeedbackPopupView.showProductAdded(product, 0);
         }
     }
