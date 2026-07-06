@@ -1,26 +1,139 @@
 [
   {
-    "id": "apple-001",
-    "name": "Crisp Red Apples",
-    "price": 2.49,
-    "category": "Fruit",
-    "description": "A bag of crisp red apples with a naturally sweet flavor and refreshing crunch. Great for lunchboxes, baking, or a quick snack between meals.",
-    "image": "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=800&q=80"
+    "id": "whisk-001",
+    "name": "Kitchen Whisk",
+    "price": 3.49,
+    "category": "Household",
+    "description": "A simple kitchen whisk for mixing sauces, beating eggs, whipping cream, and preparing pancake or cake batter. A useful non-food kitchen tool for everyday cooking.",
+    "image": "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "N/A",
+    "tags": [
+      "kitchen",
+      "cooking",
+      "non-food",
+      "utensil"
+    ],
+    "countryOfOrigin": "China",
+    "nutrition": {
+      "energyKcal": 0,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0,
+      "salt": 0
+    }
   },
   {
-    "id": "pear-001",
-    "name": "Conference Pears",
-    "price": 2.79,
-    "category": "Fruit",
-    "description": "Juicy Conference pears with a soft bite and naturally sweet taste. Delicious on their own or sliced into salads, desserts, and breakfast bowls.",
-    "image": "https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?auto=format&fit=crop&w=800&q=80"
+    "id": "jumbo-filter-coffee-001",
+    "name": "Jumbo Filter Coffee Grind",
+    "price": 4.29,
+    "category": "Drinks",
+    "description": "Ground filter coffee in a medium roast style, suitable for filter coffee machines. A practical everyday coffee option inspired by Dutch supermarket own-brand coffee.",
+    "image": "https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "B",
+    "tags": [
+      "coffee",
+      "caffeinated",
+      "filter-coffee",
+      "pantry"
+    ],
+    "countryOfOrigin": "Netherlands",
+    "nutrition": {
+      "energyKcal": 2,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0.2,
+      "salt": 0
+    }
   },
   {
-    "id": "strawberries-001",
-    "name": "Sweet Strawberries",
-    "price": 3.99,
-    "category": "Fruit",
-    "description": "Bright, sweet strawberries with a juicy texture and fresh aroma. Perfect for breakfast, desserts, smoothies, or eating straight from the punnet.",
-    "image": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80"
+    "id": "flow-magazine-001",
+    "name": "Flow Magazine",
+    "price": 7.99,
+    "category": "Magazines",
+    "description": "A single issue of Flow magazine, focused on creativity, reflection, paper, mindful living, and inspiring stories. A nice non-food item for relaxed reading.",
+    "image": "https://images.unsplash.com/photo-1585241936939-be4099591252?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "N/A",
+    "tags": [
+      "magazine",
+      "reading",
+      "non-food",
+      "creative"
+    ],
+    "countryOfOrigin": "Netherlands",
+    "nutrition": {
+      "energyKcal": 0,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0,
+      "salt": 0
+    }
+  },
+  {
+    "id": "filled-mint-chewing-gum-001",
+    "name": "Filled Fresh Mint Chewing Gum",
+    "price": 1.89,
+    "category": "Snacks",
+    "description": "Fresh mint chewing gum with a liquid-filled center for an extra burst of mint flavor. Convenient for freshening breath after meals or while on the go.",
+    "image": "https://images.unsplash.com/photo-1603974372039-adc49044b6bd?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [
+      "may contain soy"
+    ],
+    "nutriScore": "C",
+    "tags": [
+      "mint",
+      "fresh-breath",
+      "sugar-free",
+      "portable"
+    ],
+    "countryOfOrigin": "Netherlands",
+    "nutrition": {
+      "energyKcal": 165,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 68,
+      "sugars": 0.2,
+      "protein": 0,
+      "salt": 0.02
+    }
+  },
+  {
+    "id": "still-water-1-5l-001",
+    "name": "Still Water 1.5L",
+    "price": 0.89,
+    "category": "Drinks",
+    "description": "A 1.5 liter bottle of still water for everyday hydration. Suitable for home, school, work, sports, travel, or keeping in the fridge.",
+    "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+    "specialEffect": "none",
+    "allergens": [],
+    "nutriScore": "A",
+    "tags": [
+      "water",
+      "hydrating",
+      "sugar-free",
+      "vegan"
+    ],
+    "countryOfOrigin": "Netherlands",
+    "nutrition": {
+      "energyKcal": 0,
+      "fat": 0,
+      "saturatedFat": 0,
+      "carbohydrates": 0,
+      "sugars": 0,
+      "protein": 0,
+      "salt": 0
+    }
   }
 ]
