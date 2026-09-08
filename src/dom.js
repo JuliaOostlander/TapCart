@@ -30,7 +30,7 @@ export const els = {
     languageSelect: document.querySelector("#language-select"),
     manualAdd: document.querySelector("#manual-add"),
     manualProduct: document.querySelector("#manual-product"),
-    manualTestingButton: document.querySelector("#manual-testing-button"),
+    // manualTestingButton: document.querySelector("#manual-testing-button"),
     manualTestingPage: document.querySelector("#manual-testing-page"),
     navbarHomeButton: document.querySelector("#navbar-home-button"),
     sideMenuButton: document.querySelector("#side-menu-button"),

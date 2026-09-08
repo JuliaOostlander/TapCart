@@ -81,35 +81,6 @@
     }
   },
   {
-    "id": "filled-mint-chewing-gum-001",
-    "name": "Filled Fresh Mint Chewing Gum",
-    "price": 1.89,
-    "category": "Snacks",
-    "description": "Fresh mint chewing gum with a liquid-filled center for an extra burst of mint flavor. Convenient for freshening breath after meals or while on the go.",
-    "image": "https://images.unsplash.com/photo-1603974372039-adc49044b6bd?auto=format&fit=crop&w=800&q=80",
-    "specialEffect": "none",
-    "allergens": [
-      "may contain soy"
-    ],
-    "nutriScore": "C",
-    "tags": [
-      "mint",
-      "fresh-breath",
-      "sugar-free",
-      "portable"
-    ],
-    "countryOfOrigin": "Netherlands",
-    "nutrition": {
-      "energyKcal": 165,
-      "fat": 0,
-      "saturatedFat": 0,
-      "carbohydrates": 68,
-      "sugars": 0.2,
-      "protein": 0,
-      "salt": 0.02
-    }
-  },
-  {
     "id": "still-water-1-5l-001",
     "name": "Still Water 1.5L",
     "price": 0.89,

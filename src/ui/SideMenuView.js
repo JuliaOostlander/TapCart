@@ -8,7 +8,7 @@ export class SideMenuView {
 
         this.homeButton = elements.homeButton;
         this.settingsButton = elements.settingsButton;
-        this.manualProductTestingButton = elements.manualTestingButton;
+        // this.manualProductTestingButton = elements.manualTestingButton;
         this.miniGameFastScanButton = elements.miniGameFastScanButton;
         this.aboutButton = elements.aboutButton;
     }
@@ -34,10 +34,10 @@ export class SideMenuView {
             this.handlers.onSettings?.();
         });
 
-        this.manualProductTestingButton.addEventListener("click", () => {
-            this.close();
-            this.handlers.onManualTesting?.();
-        });
+        // this.manualProductTestingButton.addEventListener("click", () => {
+        //     this.close();
+        //     this.handlers.onManualTesting?.();
+        // });
 
         this.miniGameFastScanButton.addEventListener("click", () => {
             this.close();
